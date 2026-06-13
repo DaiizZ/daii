@@ -1,0 +1,252 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Ti ❤️</title>
+
+<style>
+body{
+    margin:0;
+    overflow:hidden;
+    background:linear-gradient(180deg,#ff4f81,#ff89a9);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    font-family:Arial,sans-serif;
+}
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Lil ❤️</title>
+
+<style>
+body{
+    margin:0;
+    overflow:hidden;
+    background:linear-gradient(180deg,#ff4f81,#ff89a9);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    font-family:Arial,sans-serif;
+}
+
+canvas{
+    position:absolute;
+}
+
+#mensaje{
+    position:absolute;
+    text-align:center;
+    color:white;
+    opacity:0;
+    transition:1.5s;
+    max-width:700px;
+    padding:20px;
+}
+
+#mensaje h1{
+    font-size:3rem;
+    margin-bottom:20px;
+}
+
+#mensaje p{
+    font-size:1.2rem;
+    line-height:1.8;
+}
+
+#mensaje h2{
+    margin-top:30px;
+    font-weight:normal;
+}
+
+.corazon{
+    position:absolute;
+    color:#ff1744;
+    animation:subir linear infinite;
+}
+
+@keyframes subir{
+    from{
+        transform:translateY(0);
+        opacity:1;
+    }
+    to{
+        transform:translateY(-100vh);
+        opacity:0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="canvas"></canvas>
+
+<div id="mensaje">
+    <h1>Para Lil ❤️</h1>
+
+    <p>
+        Desde que llegaste a mi vida,
+        todo se volvió mucho más bonito.
+        <br><br>
+
+        Gracias por cada conversación,
+        cada sonrisa y cada momento compartido.
+        <br><br>
+
+        No sé qué nos espera mañana,
+        pero sé que mis días son mejores cuando estás en ellos.
+        ❤️
+    </p>
+
+    <h2>
+        ✨ Luis & Lil ✨
+    </h2>
+</div>
+
+<script>
+
+const canvas = document.getElementById("canvas");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+const centerX = canvas.width/2;
+const baseY = canvas.height*0.8;
+
+let hearts = [];
+let progress = 0;
+
+function drawTree(){
+
+    ctx.strokeStyle="#6d3b15";
+    ctx.lineWidth=12;
+
+    ctx.beginPath();
+    ctx.moveTo(centerX,baseY);
+    ctx.lineTo(centerX,baseY-200);
+    ctx.stroke();
+
+    ctx.lineWidth=6;
+
+    const branches = [
+        [-60,-250],
+        [60,-250],
+        [-100,-320],
+        [100,-320],
+        [-40,-350],
+        [40,-350]
+    ];
+
+    branches.forEach(b=>{
+        ctx.beginPath();
+        ctx.moveTo(centerX,baseY-200);
+        ctx.lineTo(centerX+b[0],baseY+b[1]);
+        ctx.stroke();
+    });
+}
+
+function createHeartShape(){
+
+    const angle = Math.random()*Math.PI*2;
+
+    const x = 16*Math.pow(Math.sin(angle),3);
+
+    const y =
+        -(13*Math.cos(angle)
+        -5*Math.cos(2*angle)
+        -2*Math.cos(3*angle)
+        -Math.cos(4*angle));
+
+    hearts.push({
+        x:centerX+x*12,
+        y:baseY-350+y*12,
+        size:Math.random()*10+8
+    });
+}
+
+function drawHeart(x,y,size){
+
+    ctx.fillStyle =
+        `hsl(${340+Math.random()*20},100%,65%)`;
+
+    ctx.beginPath();
+
+    ctx.moveTo(x,y);
+
+    ctx.bezierCurveTo(
+        x-size/2,y-size/2,
+        x-size,y+size/3,
+        x,y+size
+    );
+
+    ctx.bezierCurveTo(
+        x+size,y+size/3,
+        x+size/2,y-size/2,
+        x,y
+    );
+
+    ctx.fill();
+}
+
+function animate(){
+
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+
+    drawTree();
+
+    if(progress < 250){
+        createHeartShape();
+        progress++;
+    }
+
+    hearts.forEach(h=>{
+        drawHeart(h.x,h.y,h.size);
+    });
+
+    if(progress === 250){
+        document.getElementById("mensaje").style.opacity = 1;
+    }
+
+    requestAnimationFrame(animate);
+}
+
+animate();
+
+function corazonesFlotando(){
+
+    setInterval(()=>{
+
+        const heart = document.createElement("div");
+
+        heart.classList.add("corazon");
+
+        heart.innerHTML="❤️";
+
+        heart.style.left=Math.random()*100+"vw";
+        heart.style.fontSize=(Math.random()*25+15)+"px";
+        heart.style.animationDuration=(Math.random()*5+4)+"s";
+
+        document.body.appendChild(heart);
+
+        setTimeout(()=>{
+            heart.remove();
+        },9000);
+
+    },300);
+
+}
+
+corazonesFlotando();
+
+</script>
+
+</body>
+</html>
